@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "VibeLens \u2014 GitHub AI attribution",
+  "version": "0.1.0",
+  "description": "Inspect explicit AI-agent commit attribution on public GitHub repositories.",
+  "host_permissions": [
+    "https://api.github.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "VibeLens",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://github.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [
+    "activeTab"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "popup.html"
+      ],
+      "matches": [
+        "https://github.com/*"
+      ]
+    }
+  ]
+}
